@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HPF MARKET</string>
+    <string name="title_activity_main">HPF MARKET</string>
+    <string name="package_name">com.hpfmarket.app</string>
+    <string name="custom_url_scheme">com.hpfmarket.app</string>
+</resources>
