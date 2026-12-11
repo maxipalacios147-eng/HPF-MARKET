@@ -805,3 +805,54 @@ footer > a:last-child:hover {
     transition-duration: .01ms !important;
   }
 }
+
+/* HPF MARKET - FONDO ANIMADO */
+body {
+  position: relative;
+  isolation: isolate;
+  background: #050505 !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 30%, #79001488, transparent 38%),
+    radial-gradient(ellipse at 80% 65%, #b0002480, transparent 35%),
+    radial-gradient(ellipse at 50% 90%, #50001088, transparent 40%),
+    repeating-linear-gradient(115deg, transparent 0 75px, #ff173015 76px 78px, transparent 80px 150px);
+  filter: blur(12px);
+  animation: hpfSmoke 16s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .12;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 95px, #ff1830 96px 97px, transparent 98px 190px),
+    repeating-linear-gradient(0deg, transparent 0 115px, #ff1830 116px 117px, transparent 118px 230px);
+  mask-image: linear-gradient(135deg, black, transparent 75%);
+  animation: hpfCircuit 12s linear infinite;
+}
+
+@keyframes hpfSmoke {
+  0% { transform: translate(-3%, -2%) scale(1); }
+  50% { transform: translate(3%, 2%) scale(1.08); }
+  100% { transform: translate(-1%, 4%) scale(1.03); }
+}
+
+@keyframes hpfCircuit {
+  from { background-position: 0 0, 0 0; opacity: .08; }
+  to { background-position: 190px 230px, -230px 115px; opacity: .22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
