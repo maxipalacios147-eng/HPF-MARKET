@@ -1,3 +1,7 @@
+async function apiFetch(url, options = {}) {
+  return fetch(url, { ...options, credentials: "include" });
+}
+
 const $ = selector => document.querySelector(selector);
 
 let products = [];
@@ -104,7 +108,7 @@ function renderProducts() {
 
 async function loadProducts() {
   try {
-    const response = await fetch("/api/products");
+    const response = await apiFetch("https://hpf-market.onrender.com/api/products");
     if (!response.ok) throw new Error("No se pudo cargar el catálogo.");
 
     const data = await response.json();
@@ -150,7 +154,7 @@ document.querySelectorAll("[data-password]").forEach(button => {
 // Consultar sesión actual
 async function loadCurrentUser() {
   try {
-    const response = await fetch("/api/auth/me");
+    const response = await apiFetch("https://hpf-market.onrender.com/api/auth/me");
     if (!response.ok) {
       currentUser = null;
       updateAccount();
@@ -206,7 +210,7 @@ $("#registerForm")?.addEventListener("submit", async event => {
   showMessage(message, "");
 
   try {
-    const response = await fetch("/api/auth/register", {
+    const response = await apiFetch("https://hpf-market.onrender.com/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
@@ -244,7 +248,7 @@ $("#loginForm")?.addEventListener("submit", async event => {
   showMessage(message, "");
 
   try {
-    const response = await fetch("/api/auth/login", {
+    const response = await apiFetch("https://hpf-market.onrender.com/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
@@ -271,7 +275,7 @@ $("#loginForm")?.addEventListener("submit", async event => {
 // Cerrar sesión
 $("#logoutButton")?.addEventListener("click", async () => {
   try {
-    const response = await fetch("/api/auth/logout", { method: "POST" });
+    const response = await apiFetch("https://hpf-market.onrender.com/api/auth/logout", { method: "POST" });
     const result = await response.json();
 
     if (!response.ok) throw new Error(result.error || "No se pudo cerrar sesión.");
@@ -304,7 +308,7 @@ $("#publishForm")?.addEventListener("submit", async event => {
   showMessage(message, "");
 
   try {
-    const response = await fetch("/api/products", {
+    const response = await apiFetch("https://hpf-market.onrender.com/api/products", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
