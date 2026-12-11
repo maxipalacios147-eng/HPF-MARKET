@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="HPF MARKET - Marketplace de productos digitales.">
+  <title>HPF MARKET | Digital Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="matrix-bg" aria-hidden="true">
+  <div class="matrix-grid"></div>
+  <div class="matrix-glow"></div>
+  <div class="matrix-code"></div>
+</div>
+
+<header class="header">
+  <a href="/" class="logo">HPF<span> MARKET</span></a>
+
+  <nav>
+    <a href="#inicio">INICIO</a>
+    <a href="#categorias">CATEGORÍAS</a>
+    <a href="#catalogo">CATÁLOGO</a>
+    <a href="#publicar">PUBLICAR</a>
+  </nav>
+
+  <a href="#publicar" class="header-btn">PUBLICAR PRODUCTO</a>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="tag"><span class="live-dot"></span> DIGITAL MARKETPLACE</span>
+
+      <h1>EL MERCADO<br> <span>DIGITAL</span><br>COMIENZA AQUÍ.</h1>
+
+      <p>
+        Descubre herramientas, software, recursos y soluciones digitales
+        en un solo espacio. Explora publicaciones y encuentra lo que buscas.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">EXPLORAR CATÁLOGO</a>
+        <a href="#publicar" class="btn-secondary">PUBLICAR PRODUCTO</a>
+      </div>
+
+      <div class="hero-mini">
+        <span>◈ PRODUCTOS DIGITALES</span>
+        <span>◈ PUBLICACIONES REVISADAS</span>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-top">
+        <span>HPF_SYSTEM</span>
+        <span class="system-online">● ONLINE</span>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-title">
+          <span></span><span></span><span></span>
+          <small>system_terminal.exe</small>
+        </div>
+        <div class="terminal-content">
+          <p><span>root@hpf:~$</span> initializing_market...</p>
+          <p class="terminal-green">[OK] System initialized</p>
+          <p class="terminal-green">[OK] Catalog connected</p>
+          <p class="terminal-green">[OK] Moderation enabled</p>
+          <p><span>root@hpf:~$</span> explore_market</p>
+          <p class="terminal-cursor">ACCESS GRANTED_</p>
+        </div>
+      </div>
+
+      <div class="panel-bottom">
+        <span>HPF MARKET</span>
+        <span>VERSION 2.0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong>01</strong><span>UN SOLO MERCADO</span></div>
+    <div><strong>24/7</strong><span>ACCESO AL CATÁLOGO</span></div>
+    <div><strong>100%</strong><span>ENTORNO DIGITAL</span></div>
+  </section>
+
+  <section class="section" id="categorias">
+    <div class="section-heading">
+      <div>
+        <span class="tag">EXPLORA HPF</span>
+        <h2>CATEGORÍAS <span>DISPONIBLES.</span></h2>
+        <p>Encuentra publicaciones organizadas por categoría.</p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card" data-category="Scripts">
+        <div class="category-icon">⌘</div>
+        <h3>Scripts</h3>
+        <p>Automatizaciones y herramientas de código.</p>
+        <span>EXPLORAR →</span>
+      </button>
+
+      <button class="category-card" data-category="Bots">
+        <div class="category-icon">◈</div>
+        <h3>Bots</h3>
+        <p>Bots y soluciones para comunidades.</p>
+        <span>EXPLORAR →</span>
+      </button>
+
+      <button class="category-card" data-category="Software">
+        <div class="category-icon">▣</div>
+        <h3>Software</h3>
+        <p>Programas y aplicaciones digitales.</p>
+        <span>EXPLORAR →</span>
+      </button>
+
+      <button class="category-card" data-category="Recursos digitales">
+        <div class="category-icon">▤</div>
+        <h3>Recursos digitales</h3>
+        <p>Plantillas, diseños y archivos.</p>
+        <span>EXPLORAR →</span>
+      </button>
+
+      <button class="category-card" data-category="Servicios digitales">
+        <div class="category-icon">⚙</div>
+        <h3>Servicios digitales</h3>
+        <p>Trabajos y soluciones digitales.</p>
+        <span>EXPLORAR →</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="market-section" id="catalogo">
+    <div class="section-heading">
+      <div>
+        <span class="tag">MARKETPLACE</span>
+        <h2>CATÁLOGO <span>DIGITAL.</span></h2>
+        <p>Publicaciones disponibles en HPF MARKET.</p>
+      </div>
+      <span class="catalog-status"><span class="live-dot"></span> CATÁLOGO ACTIVO</span>
+    </div>
+
+    <div class="market-tools">
+      <input id="search" type="search" placeholder="⌕ Buscar productos...">
+      <select id="category">
+        <option value="Todos">Todas las categorías</option>
+        <option value="Scripts">Scripts</option>
+        <option value="Bots">Bots</option>
+        <option value="Software">Software</option>
+        <option value="Recursos digitales">Recursos digitales</option>
+        <option value="Servicios digitales">Servicios digitales</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="products">
+      <div class="empty-state">Cargando catálogo...</div>
+    </div>
+  </section>
+
+  <section class="publish-section" id="publicar">
+    <div class="publish-info">
+      <span class="tag">VENDER EN HPF</span>
+      <h2>PUBLICA TU <span>PRODUCTO.</span></h2>
+      <p>
+        Comparte tus productos digitales con la comunidad.
+        Envía tu publicación y espera la revisión administrativa.
+      </p>
+
+      <ul>
+        <li>✦ Publicaciones gratuitas.</li>
+        <li>✦ Revisión antes de aparecer.</li>
+        <li>✦ Categorías organizadas.</li>
+        <li>✦ Contacto directo con el vendedor.</li>
+      </ul>
+    </div>
+
+    <form class="publish-form" id="publishForm">
+      <div class="form-heading">
+        <span>HPF / NEW LISTING</span>
+        <span class="live-dot"></span>
+      </div>
+
+      <h3>NUEVA PUBLICACIÓN</h3>
+
+      <label for="name">Nombre del producto</label>
+      <input id="name" name="name" type="text" maxlength="80" placeholder="Nombre del producto" required>
+
+      <label for="description">Descripción</label>
+      <textarea id="description" name="description" maxlength="500" placeholder="Describe tu producto..." required></textarea>
+
+      <label for="price">Precio (MXN)</label>
+      <input id="price" name="price" type="number" min="1" step="0.01" placeholder="Ej. 150" required>
+
+      <label for="categoryPublish">Categoría</label>
+      <select id="categoryPublish" name="category" required>
+        <option value="">Selecciona una categoría</option>
+        <option value="Scripts">Scripts</option>
+        <option value="Bots">Bots</option>
+        <option value="Software">Software</option>
+        <option value="Recursos digitales">Recursos digitales</option>
+        <option value="Servicios digitales">Servicios digitales</option>
+      </select>
+
+      <label for="contact">Contacto</label>
+      <input id="contact" name="contact" type="text" maxlength="100" placeholder="Tu contacto" required>
+
+      <button type="submit" class="btn-primary">ENVIAR PUBLICACIÓN →</button>
+
+      <p id="formMessage" role="status"></p>
+      <small>Tu publicación será revisada antes de aparecer en el catálogo.</small>
+    </form>
+  </section>
+
+  <section class="about-section">
+    <span class="tag">ABOUT HPF</span>
+    <h2>BIENVENIDO A <span>HPF MARKET.</span></h2>
+    <p>
+      Un espacio digital para descubrir, compartir y encontrar
+      herramientas, recursos y soluciones.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <a href="/" class="logo">HPF<span> MARKET</span></a>
+  <p>© 2026 HPF MARKET. Todos los derechos reservados.</p>
+  <a href="/admin">ADMIN PANEL ↗</a>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

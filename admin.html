@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HPF MARKET | Administración</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #eee;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 7%;
+      border-bottom: 1px solid #292020;
+      background: #0d0b0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { color: #ff3030; font-size: 22px; font-weight: 900; }
+    .brand span { color: white; }
+    main { width: min(950px, 92%); margin: 45px auto; }
+    .panel {
+      background: #111;
+      border: 1px solid #352020;
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 35px #0008;
+    }
+    h1 { margin-top: 0; font-size: 27px; }
+    h2 { font-size: 19px; }
+    p { color: #aaa; line-height: 1.6; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      color: white;
+      background: #090909;
+      border: 1px solid #393030;
+      border-radius: 8px;
+      outline: none;
+    }
+    input:focus { border-color: #e33131; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 17px;
+      color: white;
+      background: #c52222;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+    button:hover { background: #ed3030; }
+    button:disabled { opacity: .5; cursor: wait; }
+    .secondary { background: #292323; }
+    .product {
+      border: 1px solid #302626;
+      background: #0b0b0b;
+      border-radius: 10px;
+      padding: 17px;
+      margin-top: 13px;
+    }
+    .product h3 { margin: 0 0 8px; }
+    .tag {
+      color: #ff6666;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .price { color: #6ee7a0; font-weight: bold; }
+    .message { min-height: 22px; color: #ff7777; }
+    .hidden { display: none; }
+    .topline { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media(max-width: 550px) {
+      main { margin: 25px auto; }
+      .panel { padding: 18px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">HPF <span>MARKET</span></div>
+    <span style="color:#888;font-size:12px">ADMINISTRACIÓN</span>
+  </header>
+
+  <main>
+    <section class="panel" id="loginPanel">
+      <h1>Acceso administrativo</h1>
+      <p>Inicia sesión para gestionar las publicaciones del catálogo.</p>
+      <form id="loginForm">
+        <input id="adminPassword" type="password" placeholder="Contraseña de administrador" required autocomplete="current-password">
+        <button type="submit" id="loginButton">INICIAR SESIÓN</button>
+      </form>
+      <div class="message" id="loginMessage"></div>
+    </section>
+
+    <section class="hidden" id="dashboard">
+      <div class="panel">
+        <div class="topline">
+          <div>
+            <h1>Panel de control</h1>
+            <p>Administra las publicaciones enviadas por los usuarios.</p>
+          </div>
+          <button class="secondary" id="logoutButton">CERRAR SESIÓN</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="topline">
+          <h2>Publicaciones pendientes</h2>
+          <button id="refreshButton">ACTUALIZAR</button>
+        </div>
+        <div id="pendingList"><p>Cargando publicaciones...</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginPanel = document.getElementById("loginPanel");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const pendingList = document.getElementById("pendingList");
+
+    async function request(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.error || "Ocurrió un error.");
+      }
+
+      return data;
+    }
+
+    function showDashboard() {
+      loginPanel.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      loadPending();
+    }
+
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = document.getElementById("loginButton");
+      button.disabled = true;
+      loginMessage.textContent = "";
+
+      try {
+        await request("/api/admin/login", {
+          method: "POST",
+          body: JSON.stringify({
+            password: document.getElementById("adminPassword").value
+          })
+        });
+
+        loginForm.reset();
+        showDashboard();
+      } catch (error) {
+        loginMessage.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    async function loadPending() {
+      pendingList.textContent = "Cargando publicaciones...";
+
+      try {
+        const products = await request("/api/admin/products");
+
+        pendingList.replaceChildren();
+
+        if (!products.length) {
+          pendingList.textContent = "No hay publicaciones pendientes.";
+          return;
+        }
+
+        products.forEach(product => {
+          const card = document.createElement("article");
+          card.className = "product";
+
+          const tag = document.createElement("div");
+          tag.className = "tag";
+          tag.textContent = product.category;
+
+          const title = document.createElement("h3");
+          title.textContent = product.name;
+
+          const description = document.createElement("p");
+          description.textContent = product.description;
+
+          const price = document.createElement("p");
+          price.className = "price";
+          price.textContent = "$" + Number(product.price).toFixed(2) + " MXN";
+
+          const contact = document.createElement("p");
+          contact.textContent = "Contacto: " + product.contact;
+
+          const approve = document.createElement("button");
+          approve.textContent = "APROBAR";
+          approve.addEventListener("click", () => updateProduct(product.id, "approved"));
+
+          const reject = document.createElement("button");
+          reject.className = "secondary";
+          reject.textContent = "RECHAZAR";
+          reject.addEventListener("click", () => updateProduct(product.id, "rejected"));
+
+          card.append(tag, title, description, price, contact, approve, reject);
+          pendingList.appendChild(card);
+        });
+      } catch (error) {
+        pendingList.textContent = error.message;
+      }
+    }
+
+    async function updateProduct(id, status) {
+      try {
+        await request("/api/admin/products/" + encodeURIComponent(id), {
+          method: "PATCH",
+          body: JSON.stringify({ status })
+        });
+
+        loadPending();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    document.getElementById("refreshButton").addEventListener("click", loadPending);
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await request("/api/admin/logout", { method: "POST" });
+        dashboard.classList.add("hidden");
+        loginPanel.classList.remove("hidden");
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    request("/api/admin/products")
+      .then(showDashboard)
+      .catch(() => {});
+  </script>
+</body>
+</html>
+
