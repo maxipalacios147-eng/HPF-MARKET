@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="HPF MARKET - Marketplace digital">
   <title>HPF MARKET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,135 +13,104 @@
 </head>
 <body>
 
-<div class="matrix-bg" aria-hidden="true">
-  <div class="matrix-grid"></div>
-  <div class="matrix-glow"></div>
-  <div class="matrix-code"></div>
+<div class="fx-background" aria-hidden="true">
+  <div class="fx-grid"></div>
+  <div class="fx-fire"></div>
+  <div class="fx-smoke"></div>
+  <div class="fx-particles"></div>
 </div>
 
-<header class="header">
-  <a href="#inicio" class="logo">
-    <span class="logo-mark">H</span>
-    <span class="logo-name">HPF<span> MARKET</span></span>
-  </a>
-  <div class="header-status">
-    <span class="live-dot"></span>
-    SISTEMA ACTIVO
+<header class="app-header">
+  <button class="brand" data-go="home">
+    <span class="brand-icon">H</span>
+    <span>HPF<span class="brand-red"> MARKET</span></span>
+  </button>
+  <div class="header-actions">
+    <span class="online-status"><i></i> ONLINE</span>
+    <button class="header-avatar" data-go="account">◎</button>
   </div>
-  <a href="#publicar" class="header-btn">＋ PUBLICAR</a>
 </header>
 
-<main>
-  <section class="hero" id="inicio">
-    <div class="hero-content">
-      <span class="tag"><span class="live-dot"></span> BIENVENIDO A HPF MARKET</span>
-      <h1>EL FUTURO<br>ES <span>DIGITAL.</span></h1>
-      <p>Descubre herramientas, software, bots y recursos digitales. Todo lo que buscas, en un solo mercado.</p>
+<main id="app">
 
-      <div class="hero-actions">
-        <a href="#catalogo" class="btn-primary">EXPLORAR MERCADO <span>→</span></a>
-        <a href="#categorias" class="btn-secondary">CATEGORÍAS</a>
-      </div>
-
-      <div class="hero-mini">
-        <span>◈ CATÁLOGO DIGITAL</span>
-        <span>◈ PUBLICACIONES REVISADAS</span>
-      </div>
-    </div>
-
-    <div class="hero-panel">
-      <div class="panel-top">
-        <span>HPF // CORE SYSTEM</span>
-        <span class="system-online">● ONLINE</span>
-      </div>
-      <div class="terminal">
-        <div class="terminal-title">
-          <span></span><span></span><span></span>
-          <small>hpf_system.exe</small>
-        </div>
-        <div class="terminal-content">
-          <p><span>root@hpf:~$</span> boot_market</p>
-          <p class="terminal-green">[OK] Sistema iniciado</p>
-          <p class="terminal-green">[OK] Interfaz cargada</p>
-          <p class="terminal-green">[OK] Catálogo preparado</p>
-          <p><span>root@hpf:~$</span> access_market</p>
-          <p class="terminal-cursor">ACCESS GRANTED_</p>
+  <!-- INICIO -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><i></i> EL MERCADO DIGITAL</span>
+        <h1>EL PODER<br>ESTÁ EN LO<br><span>DIGITAL.</span></h1>
+        <p>Descubre herramientas, software, recursos y servicios digitales en un solo lugar.</p>
+        <button class="primary-btn" data-go="explore">EXPLORAR MERCADO <b>↗</b></button>
+        <div class="hero-tags">
+          <span>◈ CATÁLOGO DIGITAL</span>
+          <span>◈ HPF ECOSYSTEM</span>
         </div>
       </div>
-      <div class="panel-bottom">
-        <span>HPF MARKET</span>
-        <span>BUILD 2026</span>
+      <div class="hero-terminal">
+        <div class="terminal-top">
+          <span>HPF // CORE</span>
+          <span class="terminal-live">● SYSTEM ONLINE</span>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-dots"><i></i><i></i><i></i></div>
+          <p>root@hpf:~$ initialize</p>
+          <p class="terminal-ok">[ OK ] Sistema iniciado</p>
+          <p class="terminal-ok">[ OK ] Mercado preparado</p>
+          <p class="terminal-ok">[ OK ] Conexión establecida</p>
+          <p>root@hpf:~$ <span class="cursor">_</span></p>
+        </div>
+        <div class="terminal-bottom">HPF MARKET <span>BUILD 2026</span></div>
       </div>
+    </div>
+
+    <div class="quick-stats">
+      <div><strong>24/7</strong><span>DISPONIBILIDAD</span></div>
+      <div><strong>HPF</strong><span>ECOSISTEMA</span></div>
+      <div><strong>∞</strong><span>POSIBILIDADES</span></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-title">
+        <div><span class="eyebrow">01 // SELECCIÓN</span><h2>CATEGORÍAS <em>DESTACADAS</em></h2></div>
+        <button class="text-action" data-go="categories">VER TODAS ↗</button>
+      </div>
+      <div class="category-strip">
+        <button class="category-tile" data-category="Scripts"><span>⌘</span><b>Scripts</b><small>Código y herramientas</small></button>
+        <button class="category-tile" data-category="Bots"><span>◈</span><b>Bots</b><small>Automatización</small></button>
+        <button class="category-tile" data-category="Software"><span>▣</span><b>Software</b><small>Programas digitales</small></button>
+        <button class="category-tile" data-category="Recursos digitales"><span>▤</span><b>Recursos</b><small>Archivos y diseños</small></button>
+        <button class="category-tile" data-category="Servicios digitales"><span>⚙</span><b>Servicios</b><small>Soluciones digitales</small></button>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-title">
+        <div><span class="eyebrow">02 // MARKETPLACE</span><h2>PRODUCTOS <em>RECIENTES</em></h2></div>
+        <button class="text-action" data-go="explore">EXPLORAR ↗</button>
+      </div>
+      <div class="product-grid" id="homeProducts">
+        <div class="empty-state">Cargando mercado...</div>
+      </div>
+    </div>
+
+    <div class="promo-panel">
+      <span class="eyebrow">HPF SELLER PROGRAM</span>
+      <h2>¿TIENES ALGO<br>QUE <em>OFRECER?</em></h2>
+      <p>Publica tus productos digitales y llega a nuevos clientes.</p>
+      <button class="primary-btn" data-go="publish">COMENZAR A PUBLICAR ↗</button>
     </div>
   </section>
 
-  <section class="stats">
-    <div><strong>24/7</strong><span>DISPONIBILIDAD</span></div>
-    <div><strong>HPF</strong><span>ECOSISTEMA DIGITAL</span></div>
-    <div><strong>∞</strong><span>NUEVAS POSIBILIDADES</span></div>
-  </section>
-
-  <section class="section" id="categorias">
-    <div class="section-heading">
-      <div>
-        <span class="tag">01 // EXPLORAR</span>
-        <h2>ELIGE TU <span>CATEGORÍA.</span></h2>
-        <p>Encuentra exactamente lo que necesitas.</p>
-      </div>
-      <span class="section-index">01 — 05</span>
+  <!-- EXPLORAR -->
+  <section class="screen" id="screen-explore">
+    <div class="page-heading">
+      <span class="eyebrow">03 // DISCOVERY SYSTEM</span>
+      <h1>EXPLORAR <em>MERCADO.</em></h1>
+      <p>Encuentra productos y recursos digitales.</p>
     </div>
-
-    <div class="category-grid">
-      <button class="category-card" data-category="Scripts">
-        <div class="category-icon">⌘</div>
-        <h3>Scripts</h3>
-        <p>Automatizaciones y herramientas de código.</p>
-        <span>EXPLORAR <b>↗</b></span>
-      </button>
-
-      <button class="category-card" data-category="Bots">
-        <div class="category-icon">◈</div>
-        <h3>Bots</h3>
-        <p>Soluciones y automatización para comunidades.</p>
-        <span>EXPLORAR <b>↗</b></span>
-      </button>
-
-      <button class="category-card" data-category="Software">
-        <div class="category-icon">▣</div>
-        <h3>Software</h3>
-        <p>Programas y aplicaciones digitales.</p>
-        <span>EXPLORAR <b>↗</b></span>
-      </button>
-
-      <button class="category-card" data-category="Recursos digitales">
-        <div class="category-icon">▤</div>
-        <h3>Recursos digitales</h3>
-        <p>Plantillas, diseños y archivos.</p>
-        <span>EXPLORAR <b>↗</b></span>
-      </button>
-
-      <button class="category-card" data-category="Servicios digitales">
-        <div class="category-icon">⚙</div>
-        <h3>Servicios digitales</h3>
-        <p>Trabajos y soluciones digitales.</p>
-        <span>EXPLORAR <b>↗</b></span>
-      </button>
-    </div>
-  </section>
-
-  <section class="market-section" id="catalogo">
-    <div class="section-heading">
-      <div>
-        <span class="tag">02 // MARKETPLACE</span>
-        <h2>CATÁLOGO <span>HPF.</span></h2>
-        <p>Descubre las publicaciones disponibles.</p>
-      </div>
-      <span class="catalog-status"><span class="live-dot"></span> ACTIVO</span>
-    </div>
-
     <div class="market-tools">
-      <input id="search" type="search" placeholder="⌕  Buscar productos..." aria-label="Buscar productos">
-      <select id="category" aria-label="Filtrar por categoría">
+      <input id="search" type="search" placeholder="⌕ Buscar productos..." aria-label="Buscar productos">
+      <select id="category" aria-label="Filtrar categoría">
         <option value="Todos">Todas las categorías</option>
         <option value="Scripts">Scripts</option>
         <option value="Bots">Bots</option>
@@ -150,103 +119,174 @@
         <option value="Servicios digitales">Servicios digitales</option>
       </select>
     </div>
-
+    <div class="results-label"><span>CATÁLOGO HPF</span><span class="online-status"><i></i> ACTIVO</span></div>
     <div class="product-grid" id="products">
       <div class="empty-state">Cargando catálogo...</div>
     </div>
   </section>
 
-  <section class="publish-section" id="publicar">
-    <div class="publish-info">
-      <span class="tag">03 // MARKET SELLER</span>
-      <h2>PUBLICA EN <span>HPF.</span></h2>
-      <p>Comparte tus productos digitales y envía tu publicación para revisión.</p>
-      <ul>
-        <li><span>✦</span> Publicaciones gratuitas.</li>
-        <li><span>✦</span> Revisión administrativa.</li>
-        <li><span>✦</span> Categorías organizadas.</li>
-        <li><span>✦</span> Contacto con el vendedor.</li>
-      </ul>
-      <div class="seller-note">
-        <span class="live-dot"></span>
-        <span>PREPARADO PARA NUEVOS VENDEDORES</span>
-      </div>
+  <!-- CATEGORÍAS -->
+  <section class="screen" id="screen-categories">
+    <div class="page-heading">
+      <span class="eyebrow">04 // DIRECTORY</span>
+      <h1>ELIGE TU <em>CATEGORÍA.</em></h1>
+      <p>Explora cada sección del mercado.</p>
     </div>
+    <div class="category-list">
+      <button class="category-row" data-category="Scripts"><span>⌘</span><div><b>Scripts</b><small>Automatizaciones y herramientas de código</small></div><strong>↗</strong></button>
+      <button class="category-row" data-category="Bots"><span>◈</span><div><b>Bots</b><small>Soluciones para comunidades y proyectos</small></div><strong>↗</strong></button>
+      <button class="category-row" data-category="Software"><span>▣</span><div><b>Software</b><small>Programas y aplicaciones digitales</small></div><strong>↗</strong></button>
+      <button class="category-row" data-category="Recursos digitales"><span>▤</span><div><b>Recursos digitales</b><small>Plantillas, diseños y archivos</small></div><strong>↗</strong></button>
+      <button class="category-row" data-category="Servicios digitales"><span>⚙</span><div><b>Servicios digitales</b><small>Trabajos y soluciones digitales</small></div><strong>↗</strong></button>
+    </div>
+  </section>
 
-    <form class="publish-form" id="publishForm">
-      <div class="form-heading">
-        <span>HPF / NEW LISTING</span>
-        <span class="live-dot"></span>
-      </div>
-      <h3>NUEVA PUBLICACIÓN<span>.</span></h3>
-
+  <!-- PUBLICAR -->
+  <section class="screen" id="screen-publish">
+    <div class="page-heading">
+      <span class="eyebrow">05 // SELLER CENTER</span>
+      <h1>PUBLICA EN <em>HPF.</em></h1>
+      <p>Comparte tus productos con el mercado.</p>
+    </div>
+    <div id="publishAccess" class="access-notice">
+      <span class="notice-icon">⌑</span>
+      <h3>ACCESO DE VENDEDOR</h3>
+      <p>Inicia sesión para enviar una publicación.</p>
+      <button class="primary-btn" data-go="login">INICIAR SESIÓN ↗</button>
+    </div>
+    <form class="form-panel hidden" id="publishForm">
       <label for="name">Nombre del producto</label>
-      <input id="name" name="name" type="text" maxlength="80" placeholder="Ej. Mi producto digital" required>
-
+      <input id="name" name="name" maxlength="80" placeholder="Ej. Mi producto digital" required>
       <label for="description">Descripción</label>
       <textarea id="description" name="description" maxlength="500" placeholder="Describe tu producto..." required></textarea>
-
       <label for="price">Precio (MXN)</label>
-      <input id="price" name="price" type="number" min="1" step="0.01" placeholder="Ej. 150" required>
-
+      <input id="price" name="price" type="number" min="1" max="10000000" step="0.01" placeholder="150" required>
       <label for="categoryPublish">Categoría</label>
       <select id="categoryPublish" name="category" required>
         <option value="">Selecciona una categoría</option>
-        <option value="Scripts">Scripts</option>
-        <option value="Bots">Bots</option>
-        <option value="Software">Software</option>
-        <option value="Recursos digitales">Recursos digitales</option>
-        <option value="Servicios digitales">Servicios digitales</option>
+        <option>Scripts</option><option>Bots</option><option>Software</option>
+        <option>Recursos digitales</option><option>Servicios digitales</option>
       </select>
-
       <label for="contact">Contacto</label>
-      <input id="contact" name="contact" type="text" maxlength="100" placeholder="Tu contacto" required>
-
-      <button type="submit" class="btn-primary">ENVIAR PUBLICACIÓN <span>→</span></button>
+      <input id="contact" name="contact" maxlength="100" placeholder="Tu contacto" required>
+      <button type="submit" class="primary-btn">ENVIAR A REVISIÓN ↗</button>
       <p id="formMessage" role="status"></p>
-      <small>Tu publicación será revisada antes de aparecer en el catálogo.</small>
     </form>
   </section>
 
-  <section class="about-section" id="perfil">
-    <span class="tag">04 // ABOUT US</span>
-    <div class="about-symbol">H</div>
-    <h2>ESTO ES <span>HPF MARKET.</span></h2>
-    <p>Un espacio para descubrir, compartir y encontrar herramientas, recursos y soluciones digitales.</p>
-    <a href="#inicio" class="btn-secondary">VOLVER AL INICIO ↑</a>
+  <!-- NOTIFICACIONES -->
+  <section class="screen" id="screen-notifications">
+    <div class="page-heading">
+      <span class="eyebrow">06 // ALERT CENTER</span>
+      <h1>TUS <em>NOTIFICACIONES.</em></h1>
+      <p>Novedades y actividad de tu cuenta.</p>
+    </div>
+    <div class="access-notice">
+      <span class="notice-icon">♧</span>
+      <h3>CENTRO DE ALERTAS</h3>
+      <p>Inicia sesión para consultar tus notificaciones.</p>
+      <button class="primary-btn" data-go="login">INICIAR SESIÓN ↗</button>
+    </div>
   </section>
+
+  <!-- CUENTA -->
+  <section class="screen" id="screen-account">
+    <div class="page-heading">
+      <span class="eyebrow">07 // USER CENTER</span>
+      <h1>MI <em>CUENTA.</em></h1>
+      <p>Tu espacio personal dentro de HPF MARKET.</p>
+    </div>
+    <div id="accountGuest" class="account-panel">
+      <div class="account-symbol">◎</div>
+      <h2>BIENVENIDO A <em>HPF.</em></h2>
+      <p>Inicia sesión o crea una cuenta para acceder a tu perfil.</p>
+      <button class="primary-btn" data-go="login">INICIAR SESIÓN ↗</button>
+      <button class="secondary-btn" data-go="register">CREAR CUENTA</button>
+    </div>
+    <div id="accountUser" class="account-panel hidden">
+      <div class="account-symbol">◎</div>
+      <span class="eyebrow">CUENTA CONECTADA</span>
+      <h2 id="profileUsername">USUARIO</h2>
+      <p id="profileEmail"></p>
+      <div class="profile-actions">
+        <button class="secondary-btn" data-go="notifications">MIS NOTIFICACIONES</button>
+        <button class="secondary-btn" id="logoutButton">CERRAR SESIÓN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INICIAR SESIÓN -->
+  <section class="screen auth-screen" id="screen-login">
+    <div class="auth-panel">
+      <button class="back-link" data-go="account">← VOLVER</button>
+      <div class="auth-logo">H</div>
+      <span class="eyebrow">HPF SECURITY ACCESS</span>
+      <h1>INICIAR <em>SESIÓN.</em></h1>
+      <p>Accede a tu cuenta de HPF MARKET.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
+        <label for="loginPassword">Contraseña</label>
+        <div class="password-wrap">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+          <button type="button" class="toggle-password" data-password="loginPassword">VER</button>
+        </div>
+        <button type="button" class="forgot-link" data-go="forgot">¿OLVIDASTE TU CONTRASEÑA?</button>
+        <button type="submit" class="primary-btn">ENTRAR AL SISTEMA ↗</button>
+        <p class="form-message" id="loginMessage" role="status"></p>
+      </form>
+      <div class="auth-switch">¿Aún no tienes cuenta? <button data-go="register">REGÍSTRATE</button></div>
+    </div>
+  </section>
+
+  <!-- REGISTRO -->
+  <section class="screen auth-screen" id="screen-register">
+    <div class="auth-panel">
+      <button class="back-link" data-go="account">← VOLVER</button>
+      <div class="auth-logo">H</div>
+      <span class="eyebrow">HPF // NEW IDENTITY</span>
+      <h1>CREAR <em>CUENTA.</em></h1>
+      <p>Únete al ecosistema HPF MARKET.</p>
+      <form id="registerForm">
+        <label for="registerUsername">Nombre de usuario</label>
+        <input id="registerUsername" name="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" autocomplete="username" placeholder="TuUsuario" required>
+        <label for="registerEmail">Correo electrónico</label>
+        <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
+        <label for="registerPassword">Contraseña</label>
+        <div class="password-wrap">
+          <input id="registerPassword" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Mínimo 10 caracteres" required>
+          <button type="button" class="toggle-password" data-password="registerPassword">VER</button>
+        </div>
+        <button type="submit" class="primary-btn">CREAR MI CUENTA ↗</button>
+        <p class="form-message" id="registerMessage" role="status"></p>
+      </form>
+      <div class="auth-switch">¿Ya tienes cuenta? <button data-go="login">INICIA SESIÓN</button></div>
+    </div>
+  </section>
+
+  <!-- RECUPERACIÓN -->
+  <section class="screen auth-screen" id="screen-forgot">
+    <div class="auth-panel">
+      <button class="back-link" data-go="login">← VOLVER AL ACCESO</button>
+      <div class="auth-logo">H</div>
+      <span class="eyebrow">HPF ACCOUNT RECOVERY</span>
+      <h1>RECUPERAR <em>ACCESO.</em></h1>
+      <p>La recuperación por correo estará disponible cuando conectemos el servicio de email.</p>
+      <div class="access-notice">
+        <h3>RECUPERACIÓN EN PREPARACIÓN</h3>
+        <p>Estamos preparando el sistema seguro para restablecer contraseñas.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <a href="#inicio" class="logo">
-    <span class="logo-mark">H</span>
-    <span class="logo-name">HPF<span> MARKET</span></span>
-  </a>
-  <p>© 2026 HPF MARKET</p>
-  <a href="/admin">ADMIN PANEL ↗</a>
-</footer>
-
 <nav class="bottom-nav" aria-label="Navegación principal">
-  <a href="#inicio" class="nav-item active">
-    <span class="nav-icon">⌂</span>
-    <span>INICIO</span>
-  </a>
-  <a href="#catalogo" class="nav-item">
-    <span class="nav-icon">⌕</span>
-    <span>EXPLORAR</span>
-  </a>
-  <a href="#publicar" class="nav-item nav-publish">
-    <span class="nav-icon">＋</span>
-    <span>PUBLICAR</span>
-  </a>
-  <a href="#categorias" class="nav-item">
-    <span class="nav-icon">▦</span>
-    <span>CATEGORÍAS</span>
-  </a>
-  <a href="#perfil" class="nav-item">
-    <span class="nav-icon">◎</span>
-    <span>PERFIL</span>
-  </a>
+  <button class="nav-item active" data-go="home"><span>⌂</span><small>INICIO</small></button>
+  <button class="nav-item" data-go="explore"><span>⌕</span><small>EXPLORAR</small></button>
+  <button class="nav-item nav-main" data-go="publish"><span>＋</span><small>PUBLICAR</small></button>
+  <button class="nav-item" data-go="notifications"><span>♧</span><small>AVISOS</small></button>
+  <button class="nav-item" data-go="account"><span>◎</span><small>CUENTA</small></button>
 </nav>
 
 <script src="/app.js" defer></script>
